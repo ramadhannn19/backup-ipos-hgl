@@ -4,10 +4,10 @@ Aplikasi kasir cadangan saat IPOS5 mengalami gangguan. Aplikasi ini tidak terhub
 
 ## Fitur tahap pertama
 
-- Dashboard dengan status offline dan ringkasan transaksi hari ini.
-- Form transaksi dengan pelanggan UMUM atau GROSIR, nama pelanggan opsional, dan harga produk yang diisi manual.
+- Beranda yang langsung menampilkan form transaksi dan keranjang.
+- Form transaksi dengan pelanggan GROSIR (default) atau UMUM, nama pelanggan opsional, dan harga produk yang diisi manual.
 - Keranjang dengan penyesuaian jumlah, hapus produk, dan grand total.
-- Riwayat transaksi sementara dan data contoh yang diberi label.
+- Riwayat berupa pratinjau struk lengkap; ketuk struk untuk memperbesar dan gunakan gestur zoom.
 - Pengaturan dasar.
 
 Transaksi yang dibuat pada tahap ini hanya tersimpan selama aplikasi terbuka. SQLite dan printer belum tersedia.

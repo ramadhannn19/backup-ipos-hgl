@@ -27,21 +27,14 @@ class SettingsPage extends StatelessWidget {
                 children: [
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.wifi_off_outlined, color: appGreen),
-                    title: Text('Mode operasi'),
-                    subtitle: Text('Offline · tanpa koneksi server'),
-                  ),
-                  Divider(height: 1, color: appBorder),
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.storage_outlined, color: appGreen),
+                    leading: Icon(Icons.storage_outlined, color: appPrimary),
                     title: Text('Penyimpanan'),
                     subtitle: Text('Sementara selama aplikasi terbuka'),
                   ),
                   Divider(height: 1, color: appBorder),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: Icon(Icons.print_outlined, color: appGreen),
+                    leading: Icon(Icons.print_outlined, color: appPrimary),
                     title: Text('Printer thermal'),
                     subtitle: Text('Akan tersedia pada tahap berikutnya'),
                   ),

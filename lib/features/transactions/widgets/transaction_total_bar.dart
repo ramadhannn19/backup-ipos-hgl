@@ -20,7 +20,7 @@ class TransactionTotalBar extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
     decoration: const BoxDecoration(
-      color: Colors.white,
+      color: appSurface,
       border: Border(top: BorderSide(color: appBorder)),
     ),
     child: wide

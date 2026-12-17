@@ -9,9 +9,14 @@ abstract final class AppTypography {
     fontWeight: FontWeight.w800,
     color: appInk,
   );
-  static const metricValue = TextStyle(
+  static const fieldLabel = TextStyle(
+    fontSize: 13,
+    fontWeight: FontWeight.w700,
     color: appInk,
-    fontWeight: FontWeight.w800,
-    fontSize: 24,
+  );
+  static const inputValue = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    color: appInk,
   );
 }

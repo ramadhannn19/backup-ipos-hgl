@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_typography.dart';
 import '../models/sale.dart';
 import '../transaction_controller.dart';
+import 'field_label.dart';
 
 class CustomerSection extends StatefulWidget {
   const CustomerSection({super.key, required this.controller});
@@ -30,23 +31,23 @@ class _CustomerSectionState extends State<CustomerSection> {
       const SizedBox(height: 12),
       SegmentedButton<CustomerType>(
         segments: const [
-          ButtonSegment(value: CustomerType.umum, label: Text('UMUM')),
           ButtonSegment(value: CustomerType.grosir, label: Text('GROSIR')),
+          ButtonSegment(value: CustomerType.umum, label: Text('UMUM')),
         ],
         selected: {widget.controller.customerType},
         onSelectionChanged: (selection) =>
             widget.controller.setCustomerType(selection.first),
         showSelectedIcon: false,
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: 18),
+      const FieldLabel(label: 'Nama pelanggan', isOptional: true),
+      const SizedBox(height: 8),
       TextField(
         controller: _name,
+        style: AppTypography.inputValue,
         textCapitalization: TextCapitalization.words,
         onChanged: widget.controller.setCustomerName,
-        decoration: const InputDecoration(
-          labelText: 'Nama pelanggan (opsional)',
-          hintText: 'Kosongkan untuk pelanggan umum',
-        ),
+        decoration: const InputDecoration(hintText: 'Contoh : IYAS Cell'),
       ),
     ],
   );

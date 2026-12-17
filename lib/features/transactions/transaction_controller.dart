@@ -6,7 +6,7 @@ import 'models/sale.dart';
 class TransactionController extends ChangeNotifier {
   final List<CartItem> _cart = [];
   final List<Sale> _sales = [];
-  CustomerType _customerType = CustomerType.umum;
+  CustomerType _customerType = CustomerType.grosir;
   String _customerName = '';
 
   List<CartItem> get cart => List.unmodifiable(_cart);
@@ -94,7 +94,7 @@ class TransactionController extends ChangeNotifier {
     );
     _sales.insert(0, sale);
     _cart.clear();
-    _customerType = CustomerType.umum;
+    _customerType = CustomerType.grosir;
     _customerName = '';
     notifyListeners();
     return sale;

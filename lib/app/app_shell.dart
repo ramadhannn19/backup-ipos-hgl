@@ -12,7 +12,7 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   final TransactionController _controller = TransactionController();
-  AppTab _selected = AppTab.dashboard;
+  AppTab _selected = AppTab.home;
 
   @override
   void dispose() {
@@ -34,7 +34,6 @@ class _AppShellState extends State<AppShell> {
                 selectedIndex: _selected.index,
                 onDestinationSelected: (index) => _goTo(AppTab.values[index]),
                 labelType: NavigationRailLabelType.all,
-                backgroundColor: Colors.white,
                 destinations: [
                   for (final tab in AppTab.values)
                     NavigationRailDestination(
@@ -70,7 +69,7 @@ class _AppShellState extends State<AppShell> {
                   NavigationDestination(
                     icon: Icon(tab.icon),
                     selectedIcon: Icon(tab.selectedIcon),
-                    label: tab.phoneLabel,
+                    label: tab.label,
                   ),
               ],
             ),

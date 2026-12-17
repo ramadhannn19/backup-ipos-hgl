@@ -16,7 +16,7 @@ class SurfacePanel extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: padding,
     decoration: BoxDecoration(
-      color: Colors.white,
+      color: appSurface,
       border: Border.all(color: appBorder),
       borderRadius: BorderRadius.circular(16),
     ),

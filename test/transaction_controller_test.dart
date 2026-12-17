@@ -36,7 +36,7 @@ void main() {
 
   test('saves a sale and resets the cart and customer', () {
     final controller = TransactionController();
-    controller.setCustomerType(CustomerType.grosir);
+    expect(controller.customerType, CustomerType.grosir);
     controller.setCustomerName('Toko HGL');
     controller.addProduct(
       name: 'Kabel',
@@ -51,7 +51,7 @@ void main() {
     expect(sale?.total, 20000);
     expect(controller.todaySales.length, 1);
     expect(controller.cart, isEmpty);
-    expect(controller.customerType, CustomerType.umum);
+    expect(controller.customerType, CustomerType.grosir);
     expect(controller.saveSale(), isNull);
   });
 }

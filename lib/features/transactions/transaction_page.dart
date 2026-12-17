@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../shared/widgets/offline_badge.dart';
 import '../../shared/widgets/page_heading.dart';
 import 'transaction_controller.dart';
 import 'widgets/cart_panel.dart';
@@ -49,9 +48,9 @@ class _TransactionPageState extends State<TransactionPage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
             child: PageHeading(
-              title: 'Transaksi baru',
-              subtitle: 'Masukkan harga sesuai transaksi saat ini',
-              trailing: wide ? const OfflineBadge() : null,
+              title: 'Backup IPOS HGL',
+              subtitle:
+                  'Transaksi baru · masukkan harga sesuai transaksi saat ini',
             ),
           ),
           Expanded(
