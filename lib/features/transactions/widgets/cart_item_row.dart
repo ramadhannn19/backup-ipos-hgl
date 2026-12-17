@@ -7,6 +7,7 @@ class CartItemRow extends StatelessWidget {
   const CartItemRow({
     super.key,
     required this.name,
+    required this.category,
     required this.code,
     required this.price,
     required this.quantity,
@@ -17,6 +18,7 @@ class CartItemRow extends StatelessWidget {
   });
 
   final String name;
+  final String category;
   final String code;
   final int price;
   final int quantity;
@@ -45,9 +47,12 @@ class CartItemRow extends StatelessWidget {
                       color: appInk,
                     ),
                   ),
-                  if (code.isNotEmpty)
+                  if (category.isNotEmpty || code.isNotEmpty)
                     Text(
-                      code,
+                      [
+                        category,
+                        code,
+                      ].where((value) => value.isNotEmpty).join(' • '),
                       style: const TextStyle(color: appMuted, fontSize: 12),
                     ),
                 ],

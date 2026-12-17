@@ -10,13 +10,8 @@ List<Sale> sampleSales() {
       customer: 'UMUM',
       customerType: CustomerType.umum,
       items: const [
-        CartItem(
-          name: 'Kabel Data Type-C',
-          code: 'KBL-001',
-          unitPrice: 35000,
-          quantity: 2,
-        ),
-        CartItem(name: 'Charger 20W', code: '', unitPrice: 95000, quantity: 1),
+        CartItem(name: 'Kabel Data Type-C', unitPrice: 35000, quantity: 2),
+        CartItem(name: 'Charger 20W', unitPrice: 95000, quantity: 1),
       ],
       isSample: true,
     ),
@@ -26,12 +21,7 @@ List<Sale> sampleSales() {
       customer: 'Toko Sinar',
       customerType: CustomerType.grosir,
       items: const [
-        CartItem(
-          name: 'Tempered Glass',
-          code: 'TG-01',
-          unitPrice: 12000,
-          quantity: 10,
-        ),
+        CartItem(name: 'Tempered Glass', unitPrice: 12000, quantity: 10),
       ],
       isSample: true,
     ),

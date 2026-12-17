@@ -138,9 +138,12 @@ class _ReceiptItem extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(item.name, style: const TextStyle(fontWeight: FontWeight.w700)),
-        if (item.code.isNotEmpty)
+        if (item.category.isNotEmpty || item.code.isNotEmpty)
           Text(
-            'Kode: ${item.code}',
+            [
+              item.category,
+              item.code,
+            ].where((value) => value.isNotEmpty).join(' • '),
             style: const TextStyle(color: appMuted, fontSize: 11),
           ),
         Row(

@@ -57,6 +57,7 @@ class CartPanel extends StatelessWidget {
                 for (var index = 0; index < items.length; index++) ...[
                   CartItemRow(
                     name: items[index].name,
+                    category: items[index].category,
                     code: items[index].code,
                     price: items[index].unitPrice,
                     quantity: items[index].quantity,

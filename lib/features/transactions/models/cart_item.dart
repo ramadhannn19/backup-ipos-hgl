@@ -1,12 +1,14 @@
 class CartItem {
   const CartItem({
     required this.name,
-    required this.code,
+    this.category = '',
+    this.code = '',
     required this.unitPrice,
     required this.quantity,
   });
 
   final String name;
+  final String category;
   final String code;
   final int unitPrice;
   final int quantity;
@@ -14,8 +16,13 @@ class CartItem {
   int get subtotal => unitPrice * quantity;
 
   String get identity =>
-      '${name.trim().toLowerCase()}|${code.trim().toLowerCase()}|$unitPrice';
+      '${category.trim().toLowerCase()}|${name.trim().toLowerCase()}|${code.trim().toLowerCase()}|$unitPrice';
 
-  CartItem withQuantity(int value) =>
-      CartItem(name: name, code: code, unitPrice: unitPrice, quantity: value);
+  CartItem withQuantity(int value) => CartItem(
+    name: name,
+    category: category,
+    code: code,
+    unitPrice: unitPrice,
+    quantity: value,
+  );
 }

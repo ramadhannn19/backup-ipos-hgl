@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/widgets/page_heading.dart';
+import 'data/product_template_store.dart';
 import 'transaction_controller.dart';
 import 'widgets/cart_panel.dart';
 import 'widgets/transaction_form.dart';
@@ -22,6 +23,13 @@ class TransactionPage extends StatefulWidget {
 
 class _TransactionPageState extends State<TransactionPage> {
   int _formVersion = 0;
+  final ProductTemplateStore _productTemplates = ProductTemplateStore();
+
+  @override
+  void dispose() {
+    _productTemplates.dispose();
+    super.dispose();
+  }
 
   void _save() {
     if (widget.controller.saveSale() == null) return;
@@ -41,6 +49,7 @@ class _TransactionPageState extends State<TransactionPage> {
       final form = TransactionForm(
         key: ValueKey(_formVersion),
         controller: widget.controller,
+        productTemplates: _productTemplates,
       );
       final cart = CartPanel(controller: widget.controller);
       return Column(

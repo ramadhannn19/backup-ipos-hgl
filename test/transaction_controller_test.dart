@@ -5,24 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('merges only products with matching identity and unit price', () {
     final controller = TransactionController();
-    controller.addProduct(
-      name: 'Charger',
-      code: 'C1',
-      quantity: 2,
-      unitPrice: 35000,
-    );
-    controller.addProduct(
-      name: ' charger ',
-      code: 'c1',
-      quantity: 1,
-      unitPrice: 35000,
-    );
-    controller.addProduct(
-      name: 'Charger',
-      code: 'C1',
-      quantity: 1,
-      unitPrice: 40000,
-    );
+    controller.addProduct(name: 'Charger', quantity: 2, unitPrice: 35000);
+    controller.addProduct(name: ' charger ', quantity: 1, unitPrice: 35000);
+    controller.addProduct(name: 'Charger', quantity: 1, unitPrice: 40000);
 
     expect(controller.cart.length, 2);
     expect(controller.cart.first.quantity, 3);
@@ -38,12 +23,7 @@ void main() {
     final controller = TransactionController();
     expect(controller.customerType, CustomerType.grosir);
     controller.setCustomerName('Toko HGL');
-    controller.addProduct(
-      name: 'Kabel',
-      code: '',
-      quantity: 2,
-      unitPrice: 10000,
-    );
+    controller.addProduct(name: 'Kabel', quantity: 2, unitPrice: 10000);
 
     final sale = controller.saveSale();
 
@@ -53,5 +33,42 @@ void main() {
     expect(controller.cart, isEmpty);
     expect(controller.customerType, CustomerType.grosir);
     expect(controller.saveSale(), isNull);
+  });
+
+  test('manual items with different categories or codes stay separate', () {
+    final controller = TransactionController();
+    addTearDown(controller.dispose);
+    controller.addProduct(
+      name: 'Samsung A12',
+      category: 'LCD',
+      code: 'A1',
+      quantity: 1,
+      unitPrice: 20000,
+    );
+    controller.addProduct(
+      name: 'Samsung A12',
+      category: 'Baterai',
+      code: 'A1',
+      quantity: 1,
+      unitPrice: 20000,
+    );
+    controller.addProduct(
+      name: 'Samsung A12',
+      category: 'LCD',
+      code: 'B2',
+      quantity: 1,
+      unitPrice: 20000,
+    );
+    controller.addProduct(
+      name: 'Samsung A12',
+      category: 'LCD',
+      code: 'A1',
+      quantity: 2,
+      unitPrice: 20000,
+    );
+
+    expect(controller.cart, hasLength(3));
+    expect(controller.cart.first.quantity, 3);
+    expect(controller.cart.first.subtotal, 60000);
   });
 }

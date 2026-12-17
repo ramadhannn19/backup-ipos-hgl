@@ -43,12 +43,14 @@ class TransactionController extends ChangeNotifier {
 
   void addProduct({
     required String name,
-    required String code,
+    String category = '',
+    String code = '',
     required int quantity,
     required int unitPrice,
   }) {
     final item = CartItem(
       name: name.trim(),
+      category: category.trim(),
       code: code.trim(),
       unitPrice: unitPrice,
       quantity: quantity,
