@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_typography.dart';
-import 'field_label.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../field_label.dart';
 
 class ManualProductFields extends StatelessWidget {
   const ManualProductFields({

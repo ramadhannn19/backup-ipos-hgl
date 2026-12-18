@@ -44,7 +44,7 @@ void main() {
           .forProvider(ProductTemplateCategory.voucher, 'Telkomsel')
           .first
           .quota,
-      '12 gb',
+      '12 GB',
     );
     expect(
       store
@@ -75,7 +75,7 @@ void main() {
           .forProvider(ProductTemplateCategory.voucher, 'Telkomsel')
           .first
           .quota,
-      '1 gb',
+      '1 GB',
     );
   });
 
@@ -137,14 +137,14 @@ void main() {
           .forProvider(ProductTemplateCategory.voucher, 'Telkomsel')
           .single
           .productName,
-      'Voucher Telkomsel 7 GB - 1 H',
+      'VOUCHER TELKOMSEL 7 GB - 1 H',
     );
     expect(
       store
           .forProvider(ProductTemplateCategory.voucher, 'Axis')
           .single
           .productName,
-      'Voucher Axis 10 GB - 7 H',
+      'VOUCHER AXIS 10 GB - 7 H',
     );
 
     final template = store
@@ -155,7 +155,7 @@ void main() {
       store
           .find(ProductTemplateCategory.voucher, 'Telkomsel', template.id)
           ?.productName,
-      'Voucher Telkomsel 12 GB - 30 H',
+      'VOUCHER TELKOMSEL 12 GB - 30 H',
     );
     expect(
       store.forProvider(ProductTemplateCategory.voucher, 'Axis').single.quota,
@@ -197,8 +197,8 @@ void main() {
       final perdana = store
           .forProvider(ProductTemplateCategory.perdana, 'Telkomsel')
           .single;
-      expect(voucher.productName, 'Voucher Telkomsel 7 GB - 1 H');
-      expect(perdana.productName, 'Perdana Telkomsel 7 GB - 1 H');
+      expect(voucher.productName, 'VOUCHER TELKOMSEL 7 GB - 1 H');
+      expect(perdana.productName, 'PERDANA TELKOMSEL 7 GB - 1 H');
 
       store.update(perdana, quota: '10 GB', validity: '7 H');
       expect(
@@ -206,14 +206,14 @@ void main() {
             .forProvider(ProductTemplateCategory.perdana, 'Telkomsel')
             .single
             .productName,
-        'Perdana Telkomsel 10 GB - 7 H',
+        'PERDANA TELKOMSEL 10 GB - 7 H',
       );
       expect(
         store
             .forProvider(ProductTemplateCategory.voucher, 'Telkomsel')
             .single
             .productName,
-        'Voucher Telkomsel 7 GB - 1 H',
+        'VOUCHER TELKOMSEL 7 GB - 1 H',
       );
 
       store.remove(perdana);

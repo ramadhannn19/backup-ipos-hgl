@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
-import '../../../core/formatters.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_typography.dart';
-import '../data/product_template_store.dart';
-import '../models/product_template.dart';
-import '../transaction_controller.dart';
-import 'field_label.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../data/product_template_store.dart';
+import '../../models/product_template.dart';
+import '../../transaction_controller.dart';
+import '../field_label.dart';
 import 'manual_product_fields.dart';
+import 'product_amount_fields.dart';
 import 'product_template_selector.dart';
 
 const _productTypes = ['Voucher', 'Perdana', 'LCD', 'Baterai', 'Aksesoris'];
@@ -44,9 +42,6 @@ class _ProductEntryFormState extends State<ProductEntryForm> {
 
   bool get _isManualProductCategory =>
       _manualProductTypes.contains(_selectedType);
-  int get _subtotal =>
-      (int.tryParse(_quantity.text) ?? 0) * (int.tryParse(_price.text) ?? 0);
-
   ProductTemplateCategory? get _templateCategory => switch (_selectedType) {
     'Voucher' => ProductTemplateCategory.voucher,
     'Perdana' => ProductTemplateCategory.perdana,
@@ -180,7 +175,7 @@ class _ProductEntryFormState extends State<ProductEntryForm> {
           'Harga satuan diisi manual setiap kali transaksi.',
           style: TextStyle(color: appMuted, fontSize: 13),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         const FieldLabel(label: 'Jenis produk', isRequired: true),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
@@ -234,67 +229,11 @@ class _ProductEntryFormState extends State<ProductEntryForm> {
             descriptionController: _description,
             codeController: _code,
           ),
-        const SizedBox(height: 16),
-        Row(
-          children: const [
-            Expanded(child: FieldLabel(label: 'Jumlah', isRequired: true)),
-            SizedBox(width: 12),
-            Expanded(
-              child: FieldLabel(label: 'Harga satuan', isRequired: true),
-            ),
-          ],
+        ProductAmountFields(
+          quantityController: _quantity,
+          priceController: _price,
+          showSubtotal: _isManualProductCategory,
         ),
-        const SizedBox(height: 8),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: TextFormField(
-                controller: _quantity,
-                style: AppTypography.inputValue,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: const InputDecoration(),
-                validator: (value) =>
-                    (int.tryParse(value ?? '') ?? 0) <= 0 ? 'Minimal 1' : null,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: TextFormField(
-                controller: _price,
-                style: AppTypography.inputValue,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: const InputDecoration(
-                  hintText: '0',
-                  prefixText: 'Rp ',
-                ),
-                validator: (value) => (int.tryParse(value ?? '') ?? 0) <= 0
-                    ? 'Masukkan harga'
-                    : null,
-              ),
-            ),
-          ],
-        ),
-        if (_isManualProductCategory) ...[
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              const Expanded(
-                child: Text('Subtotal', style: TextStyle(color: appMuted)),
-              ),
-              Text(
-                rupiah(_subtotal),
-                style: const TextStyle(
-                  color: appPrimary,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ],
-          ),
-        ],
         const SizedBox(height: 16),
         FilledButton.icon(
           onPressed: _addProduct,

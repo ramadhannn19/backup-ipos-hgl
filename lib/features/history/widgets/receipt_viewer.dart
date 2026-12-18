@@ -1,15 +1,18 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:printing/printing.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../transactions/models/sale.dart';
+import '../services/receipt_pdf_service.dart';
 import 'receipt_paper.dart';
 
 class ReceiptViewer extends StatefulWidget {
-  const ReceiptViewer({super.key, required this.sale});
+  const ReceiptViewer({super.key, required this.sale, this.confirmedBy});
 
   final Sale sale;
+  final IposEmployee? confirmedBy;
 
   @override
   State<ReceiptViewer> createState() => _ReceiptViewerState();
@@ -18,6 +21,31 @@ class ReceiptViewer extends StatefulWidget {
 class _ReceiptViewerState extends State<ReceiptViewer> {
   final TransformationController _transform = TransformationController();
   bool _initialized = false;
+  bool _sharing = false;
+
+  Future<void> _sharePdf() async {
+    if (_sharing) return;
+    setState(() => _sharing = true);
+    try {
+      final bytes = await ReceiptPdfService.generate(
+        widget.sale,
+        confirmedBy: widget.confirmedBy,
+      );
+      final safeId = widget.sale.id.replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
+      await Printing.sharePdf(
+        bytes: bytes,
+        filename: 'Backup_IPOS_HGL_$safeId.pdf',
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Gagal membuat atau membagikan PDF.')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _sharing = false);
+    }
+  }
 
   @override
   void didChangeDependencies() {
@@ -62,7 +90,33 @@ class _ReceiptViewerState extends State<ReceiptViewer> {
       boundaryMargin: const EdgeInsets.all(100),
       minScale: 0.7,
       maxScale: 4,
-      child: ReceiptPaper(sale: widget.sale),
+      child: ReceiptPaper(sale: widget.sale, confirmedBy: widget.confirmedBy),
+    ),
+    bottomNavigationBar: SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: _sharing ? null : _sharePdf,
+                icon: _sharing
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.share_outlined),
+                label: Text(_sharing ? 'MEMBUAT PDF...' : 'SHARE PDF'),
+              ),
+            ),
+          ),
+        ),
+      ),
     ),
   );
 }

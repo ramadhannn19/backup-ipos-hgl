@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_typography.dart';
-import '../models/sale.dart';
-import '../transaction_controller.dart';
-import 'field_label.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../models/sale.dart';
+import '../../transaction_controller.dart';
+import '../field_label.dart';
 
 class CustomerSection extends StatefulWidget {
   const CustomerSection({super.key, required this.controller});
@@ -27,9 +27,22 @@ class _CustomerSectionState extends State<CustomerSection> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const Text('Pelanggan', style: AppTypography.sectionTitle),
-      const SizedBox(height: 12),
+      Text(
+        'Pelanggan',
+        style: AppTypography.sectionTitle.copyWith(fontSize: 16),
+      ),
+      const SizedBox(height: 8),
       SegmentedButton<CustomerType>(
+        style: const ButtonStyle(
+          minimumSize: WidgetStatePropertyAll(Size(0, 44)),
+          padding: WidgetStatePropertyAll(
+            EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          ),
+          textStyle: WidgetStatePropertyAll(
+            TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+          ),
+          visualDensity: VisualDensity.compact,
+        ),
         segments: const [
           ButtonSegment(value: CustomerType.grosir, label: Text('GROSIR')),
           ButtonSegment(value: CustomerType.umum, label: Text('UMUM')),
@@ -39,15 +52,19 @@ class _CustomerSectionState extends State<CustomerSection> {
             widget.controller.setCustomerType(selection.first),
         showSelectedIcon: false,
       ),
-      const SizedBox(height: 18),
+      const SizedBox(height: 12),
       const FieldLabel(label: 'Nama pelanggan', isOptional: true),
-      const SizedBox(height: 8),
+      const SizedBox(height: 6),
       TextField(
         controller: _name,
-        style: AppTypography.inputValue,
+        style: AppTypography.inputValue.copyWith(fontSize: 14),
         textCapitalization: TextCapitalization.words,
         onChanged: widget.controller.setCustomerName,
-        decoration: const InputDecoration(hintText: 'Contoh : IYAS Cell'),
+        decoration: const InputDecoration(
+          hintText: 'Contoh : IYAS Cell',
+          isDense: true,
+          contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+        ),
       ),
     ],
   );

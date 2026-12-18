@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../models/product_template.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../models/product_template.dart';
 
 class ProductTemplateTile extends StatelessWidget {
   const ProductTemplateTile({

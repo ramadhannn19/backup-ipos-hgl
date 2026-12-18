@@ -6,11 +6,19 @@ import 'models/sale.dart';
 class TransactionController extends ChangeNotifier {
   final List<CartItem> _cart = [];
   final List<Sale> _sales = [];
+  final Map<String, IposEmployee> _confirmedByTransactionId = {};
+  int _lastSaleId = 0;
   CustomerType _customerType = CustomerType.grosir;
   String _customerName = '';
 
   List<CartItem> get cart => List.unmodifiable(_cart);
   List<Sale> get sales => List.unmodifiable(_sales);
+  Ipos5Status iposStatusFor(String saleId) =>
+      _confirmedByTransactionId.containsKey(saleId)
+      ? Ipos5Status.done
+      : Ipos5Status.pending;
+  IposEmployee? iposConfirmedBy(String saleId) =>
+      _confirmedByTransactionId[saleId];
   CustomerType get customerType => _customerType;
   String get customerName => _customerName;
   String get customerLabel => _customerName.trim().isEmpty
@@ -18,6 +26,16 @@ class TransactionController extends ChangeNotifier {
       : _customerName.trim();
   int get grandTotal => _cart.fold(0, (sum, item) => sum + item.subtotal);
   int get cartCount => _cart.fold(0, (sum, item) => sum + item.quantity);
+
+  bool confirmIpos5(String saleId, IposEmployee employee) {
+    if (_confirmedByTransactionId.containsKey(saleId) ||
+        !_sales.any((sale) => sale.id == saleId)) {
+      return false;
+    }
+    _confirmedByTransactionId[saleId] = employee;
+    notifyListeners();
+    return true;
+  }
 
   List<Sale> get todaySales {
     final now = DateTime.now();
@@ -84,11 +102,37 @@ class TransactionController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void editProduct(int index, {required String name, required int unitPrice}) {
+    if (index < 0 || index >= _cart.length) return;
+    final current = _cart[index];
+    final edited = CartItem(
+      name: name.trim(),
+      category: current.category,
+      code: current.code,
+      unitPrice: unitPrice,
+      quantity: current.quantity,
+    );
+    final matchingIndex = _cart.indexWhere(
+      (item) => item.identity == edited.identity,
+    );
+    if (matchingIndex >= 0 && matchingIndex != index) {
+      _cart[matchingIndex] = _cart[matchingIndex].withQuantity(
+        _cart[matchingIndex].quantity + edited.quantity,
+      );
+      _cart.removeAt(index);
+    } else {
+      _cart[index] = edited;
+    }
+    notifyListeners();
+  }
+
   Sale? saveSale() {
     if (_cart.isEmpty) return null;
     final now = DateTime.now();
+    final timestamp = now.millisecondsSinceEpoch;
+    _lastSaleId = timestamp > _lastSaleId ? timestamp : _lastSaleId + 1;
     final sale = Sale(
-      id: 'TRX-${now.millisecondsSinceEpoch}',
+      id: 'TRX-$_lastSaleId',
       createdAt: now,
       customer: customerLabel,
       customerType: _customerType,

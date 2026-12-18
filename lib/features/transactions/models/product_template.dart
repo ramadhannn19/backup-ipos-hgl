@@ -33,4 +33,9 @@ String productTemplateName(
   String provider,
   String quota,
   String validity,
-) => '${category.label} $provider ${quota.trim()} - ${validity.trim()}';
+) =>
+    '${category.label.toUpperCase()} ${provider.toUpperCase()} '
+    '${normalizeTemplateText(quota)} - ${normalizeTemplateText(validity)}';
+
+String normalizeTemplateText(String value) =>
+    value.trim().replaceAll(RegExp(r'\s+'), ' ').toUpperCase();

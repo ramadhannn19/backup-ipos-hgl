@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../data/product_template_store.dart';
 import '../transaction_controller.dart';
-import 'customer_section.dart';
-import 'product_entry_form.dart';
+import 'pelanggan/customer_section.dart';
+import 'tambah_produk/product_entry_form.dart';
 
 class TransactionForm extends StatelessWidget {
   const TransactionForm({
@@ -20,7 +21,9 @@ class TransactionForm extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       CustomerSection(controller: controller),
-      const SizedBox(height: 25),
+      const SizedBox(height: 20),
+      const Divider(height: 1, color: appBorder),
+      const SizedBox(height: 20),
       ProductEntryForm(
         controller: controller,
         productTemplates: productTemplates,

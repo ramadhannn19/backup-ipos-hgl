@@ -5,98 +5,128 @@ import '../../../core/theme/app_colors.dart';
 import '../../transactions/models/cart_item.dart';
 import '../../transactions/models/sale.dart';
 
+const _doneOverlayColor = Color(0x8C69F0AE);
+
 class ReceiptPaper extends StatelessWidget {
-  const ReceiptPaper({super.key, required this.sale});
+  const ReceiptPaper({super.key, required this.sale, this.confirmedBy});
 
   final Sale sale;
+  final IposEmployee? confirmedBy;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: 330,
-    padding: const EdgeInsets.fromLTRB(18, 24, 18, 24),
-    decoration: BoxDecoration(
-      color: appSurface,
-      borderRadius: BorderRadius.circular(4),
-      boxShadow: const [
-        BoxShadow(
-          color: Color(0x1F2B2133),
-          blurRadius: 18,
-          offset: Offset(0, 6),
-        ),
-      ],
-    ),
-    child: DefaultTextStyle(
-      style: const TextStyle(
-        fontFamily: 'monospace',
-        fontSize: 12,
-        height: 1.4,
-        color: appInk,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text(
-            'BACKUP IPOS HGL',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 3),
-          const Text(
-            'NOTA TRANSAKSI SEMENTARA',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: appMuted, fontSize: 11),
-          ),
-          if (sale.isSample) ...[
-            const SizedBox(height: 8),
-            const Text(
-              'DATA CONTOH',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: appPrimary, fontWeight: FontWeight.w800),
+  Widget build(BuildContext context) => Stack(
+    children: [
+      Container(
+        width: 330,
+        padding: const EdgeInsets.fromLTRB(18, 24, 18, 24),
+        decoration: BoxDecoration(
+          color: appSurface,
+          borderRadius: BorderRadius.circular(4),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x1F2B2133),
+              blurRadius: 18,
+              offset: Offset(0, 6),
             ),
           ],
-          const _ReceiptDivider(),
-          _ReceiptDetail(label: 'No. transaksi', value: sale.id),
-          _ReceiptDetail(
-            label: 'Tanggal',
-            value: dateTimeLabel(sale.createdAt),
+        ),
+        child: DefaultTextStyle(
+          style: const TextStyle(
+            fontFamily: 'monospace',
+            fontSize: 12,
+            height: 1.4,
+            color: appInk,
           ),
-          _ReceiptDetail(label: 'Pelanggan', value: sale.customer),
-          _ReceiptDetail(
-            label: 'Jenis',
-            value: sale.customerType.name.toUpperCase(),
-          ),
-          const _ReceiptDivider(),
-          for (final item in sale.items) _ReceiptItem(item: item),
-          const _ReceiptDivider(),
-          Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const Expanded(
-                child: Text(
-                  'GRAND TOTAL',
-                  style: TextStyle(fontWeight: FontWeight.w800),
-                ),
+              const Text(
+                'BACKUP IPOS HGL',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
               ),
+              const SizedBox(height: 3),
+              const Text(
+                'NOTA TRANSAKSI SEMENTARA',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: appMuted, fontSize: 11),
+              ),
+              const _ReceiptDivider(),
+              _ReceiptDetail(label: 'No. transaksi', value: sale.id),
+              _ReceiptDetail(
+                label: 'Tanggal',
+                value: dateTimeLabel(sale.createdAt),
+              ),
+              _ReceiptDetail(label: 'Pelanggan', value: sale.customer),
+              _ReceiptDetail(
+                label: 'Jenis',
+                value: sale.customerType.name.toUpperCase(),
+              ),
+              const _ReceiptDivider(),
+              for (final item in sale.items) _ReceiptItem(item: item),
+              const _ReceiptDivider(),
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'GRAND TOTAL',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                  Text(
+                    rupiah(sale.total),
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+              const _ReceiptDivider(),
               Text(
-                rupiah(sale.total),
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                ),
+                confirmedBy == null
+                    ? 'Input ulang transaksi ini ke IPOS5\nsetelah server normal.'
+                    : 'Sudah diinput ulang ke IPOS5\noleh ${confirmedBy!.label}.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: appMuted, fontSize: 11),
               ),
+              const SizedBox(height: 10),
+              const Text('Terima kasih', textAlign: TextAlign.center),
             ],
           ),
-          const _ReceiptDivider(),
-          const Text(
-            'Input ulang transaksi ini ke IPOS5\nsetelah server normal.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: appMuted, fontSize: 11),
-          ),
-          const SizedBox(height: 10),
-          const Text('Terima kasih', textAlign: TextAlign.center),
-        ],
+        ),
       ),
-    ),
+      if (confirmedBy != null)
+        Positioned.fill(
+          child: IgnorePointer(
+            child: Center(
+              child: Transform.rotate(
+                angle: -0.14,
+                child: const Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.close_rounded,
+                      size: 132,
+                      color: _doneOverlayColor,
+                    ),
+                    Text(
+                      'DONE!',
+                      style: TextStyle(
+                        color: _doneOverlayColor,
+                        fontSize: 56,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 2,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+    ],
   );
 }
 

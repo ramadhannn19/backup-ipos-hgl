@@ -92,8 +92,8 @@ class ProductTemplateStore extends ChangeNotifier {
         id: _nextId++,
         category: category,
         provider: provider,
-        quota: quota.trim(),
-        validity: validity.trim(),
+        quota: normalizeTemplateText(quota),
+        validity: normalizeTemplateText(validity),
       ),
     );
     notifyListeners();
@@ -113,8 +113,8 @@ class ProductTemplateStore extends ChangeNotifier {
       id: template.id,
       category: template.category,
       provider: template.provider,
-      quota: quota.trim(),
-      validity: validity.trim(),
+      quota: normalizeTemplateText(quota),
+      validity: normalizeTemplateText(validity),
       isFavorite: list[index].isFavorite,
     );
     notifyListeners();

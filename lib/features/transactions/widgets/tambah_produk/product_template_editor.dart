@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-import '../models/product_template.dart';
+import '../../models/product_template.dart';
 
 typedef ProductTemplateValues = ({String quota, String validity});
+
+final _upperCaseFormatter = TextInputFormatter.withFunction(
+  (oldValue, newValue) => newValue.copyWith(text: newValue.text.toUpperCase()),
+);
 
 class ProductTemplateEditor extends StatefulWidget {
   const ProductTemplateEditor({super.key, this.template});
@@ -46,6 +51,7 @@ class _ProductTemplateEditorState extends State<ProductTemplateEditor> {
             controller: _quota,
             autofocus: true,
             textCapitalization: TextCapitalization.characters,
+            inputFormatters: [_upperCaseFormatter],
             decoration: const InputDecoration(
               labelText: 'Kuota',
               hintText: 'Contoh: 7 GB',
@@ -58,6 +64,7 @@ class _ProductTemplateEditorState extends State<ProductTemplateEditor> {
           TextFormField(
             controller: _validity,
             textCapitalization: TextCapitalization.characters,
+            inputFormatters: [_upperCaseFormatter],
             decoration: const InputDecoration(
               labelText: 'Masa aktif',
               hintText: 'Contoh: 1 H',

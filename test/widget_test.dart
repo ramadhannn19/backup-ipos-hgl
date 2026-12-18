@@ -3,9 +3,9 @@ import 'package:backup_ipos_hgl/features/history/widgets/receipt_preview.dart';
 import 'package:backup_ipos_hgl/features/transactions/data/product_template_store.dart';
 import 'package:backup_ipos_hgl/features/transactions/models/product_template.dart';
 import 'package:backup_ipos_hgl/features/transactions/models/sale.dart';
-import 'package:backup_ipos_hgl/features/transactions/widgets/product_template_manager.dart';
-import 'package:backup_ipos_hgl/features/transactions/widgets/product_template_selector.dart';
-import 'package:backup_ipos_hgl/features/transactions/widgets/product_template_tile.dart';
+import 'package:backup_ipos_hgl/features/transactions/widgets/tambah_produk/product_template_manager.dart';
+import 'package:backup_ipos_hgl/features/transactions/widgets/tambah_produk/product_template_selector.dart';
+import 'package:backup_ipos_hgl/features/transactions/widgets/tambah_produk/product_template_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -51,6 +51,7 @@ void main() {
     expect(find.text('LCD Samsung A12'), findsOneWidget);
     expect(find.text('Rp20.000'), findsWidgets);
 
+    await tester.ensureVisible(find.text('Simpan Transaksi'));
     await tester.tap(find.text('Simpan Transaksi'));
     await tester.pumpAndSettle();
 
@@ -97,9 +98,8 @@ void main() {
 
     await tester.tap(find.text('Riwayat'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(ReceiptPreview).first);
-    await tester.pumpAndSettle();
-    expect(find.byType(InteractiveViewer), findsOneWidget);
+    expect(find.text('Belum ada transaksi.'), findsOneWidget);
+    expect(find.byType(ReceiptPreview), findsNothing);
   });
 
   testWidgets('places form and cart side by side on a tablet', (tester) async {
@@ -196,10 +196,11 @@ void main() {
     await tester.ensureVisible(find.text('Tambah ke Keranjang'));
     await tester.tap(find.text('Tambah ke Keranjang'));
     await tester.pumpAndSettle();
-    expect(find.text('Voucher Telkomsel 10 GB - 1 H'), findsOneWidget);
+    expect(find.text('VOUCHER TELKOMSEL 10 GB - 1 H'), findsOneWidget);
+    await tester.ensureVisible(find.text('Simpan Transaksi'));
     await tester.tap(find.text('Simpan Transaksi'));
     await tester.pumpAndSettle();
-    expect(find.text('Voucher Telkomsel 10 GB - 1 H'), findsWidgets);
+    expect(find.text('VOUCHER TELKOMSEL 10 GB - 1 H'), findsWidgets);
   });
 
   testWidgets('template can be deleted from manager', (tester) async {
@@ -228,7 +229,7 @@ void main() {
           .forProvider(ProductTemplateCategory.voucher, 'Telkomsel')
           .single
           .quota,
-      '7 gb',
+      '7 GB',
     );
     await tester.tap(find.byTooltip('Hapus template'));
     await tester.pumpAndSettle();
@@ -313,7 +314,7 @@ void main() {
     await tester.ensureVisible(find.text('Tambah ke Keranjang'));
     await tester.tap(find.text('Tambah ke Keranjang'));
     await tester.pumpAndSettle();
-    expect(find.text('Perdana Telkomsel 7 GB - 1 H'), findsOneWidget);
+    expect(find.text('PERDANA TELKOMSEL 7 GB - 1 H'), findsOneWidget);
     expect(find.text('Rp50.000'), findsWidgets);
   });
 
@@ -338,7 +339,7 @@ void main() {
     await tester.ensureVisible(find.text('Tambah ke Keranjang'));
     await tester.tap(find.text('Tambah ke Keranjang'));
     await tester.pumpAndSettle();
-    expect(find.text('Perdana Axis 50 GB - 30 H'), findsOneWidget);
+    expect(find.text('PERDANA AXIS 50 GB - 30 H'), findsOneWidget);
   });
 
   for (final category in ['LCD', 'Baterai', 'Aksesoris']) {
@@ -472,7 +473,7 @@ void main() {
           .forProvider(ProductTemplateCategory.voucher, 'Telkomsel')
           .first
           .quota,
-      '12 gb',
+      '12 GB',
     );
     expect(find.byTooltip('Hapus favorit'), findsOneWidget);
 

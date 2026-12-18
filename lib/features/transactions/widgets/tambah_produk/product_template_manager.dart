@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_typography.dart';
-import '../data/product_template_store.dart';
-import '../models/product_template.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../data/product_template_store.dart';
+import '../../models/product_template.dart';
 import 'product_template_editor.dart';
 
 class ProductTemplateManager extends StatelessWidget {
