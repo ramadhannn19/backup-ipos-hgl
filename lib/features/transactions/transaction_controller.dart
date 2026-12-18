@@ -37,6 +37,15 @@ class TransactionController extends ChangeNotifier {
     return true;
   }
 
+  bool deleteSale(String saleId) {
+    if (_confirmedByTransactionId.containsKey(saleId)) return false;
+    final index = _sales.indexWhere((sale) => sale.id == saleId);
+    if (index == -1) return false;
+    _sales.removeAt(index);
+    notifyListeners();
+    return true;
+  }
+
   List<Sale> get todaySales {
     final now = DateTime.now();
     return _sales.where((sale) {

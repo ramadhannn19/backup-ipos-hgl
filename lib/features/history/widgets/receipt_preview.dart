@@ -11,12 +11,14 @@ class ReceiptPreview extends StatelessWidget {
     required this.onTap,
     this.confirmedBy,
     this.onConfirm,
+    this.onDelete,
   });
 
   final Sale sale;
   final VoidCallback onTap;
   final IposEmployee? confirmedBy;
   final VoidCallback? onConfirm;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) => Center(
@@ -82,6 +84,12 @@ class ReceiptPreview extends StatelessWidget {
                     onPressed: onConfirm,
                     icon: const Icon(Icons.task_alt_rounded, size: 18),
                     label: const Text('Konfirmasi'),
+                  ),
+                if (confirmedBy == null && onDelete != null)
+                  IconButton(
+                    onPressed: onDelete,
+                    tooltip: 'Hapus nota',
+                    icon: const Icon(Icons.delete_outline_rounded, size: 20),
                   ),
               ],
             ),

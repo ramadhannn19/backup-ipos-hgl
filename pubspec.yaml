@@ -63,6 +63,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
+    - pubspec.yaml
     - assets/fonts/NotoSansMono-Regular.ttf
     - assets/fonts/NotoSansMono-Bold.ttf
     - assets/fonts/OFL.txt

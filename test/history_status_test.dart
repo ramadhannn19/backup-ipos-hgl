@@ -30,6 +30,68 @@ void main() {
     },
   );
 
+  test('only pending sales can be deleted by transaction ID', () {
+    final controller = TransactionController();
+    addTearDown(controller.dispose);
+    controller.addProduct(name: 'Voucher', quantity: 1, unitPrice: 10000);
+    final pending = controller.saveSale()!;
+    controller.addProduct(name: 'Perdana', quantity: 1, unitPrice: 20000);
+    final done = controller.saveSale()!;
+    expect(controller.confirmIpos5(done.id, IposEmployee.ramadhan), isTrue);
+
+    expect(controller.deleteSale(done.id), isFalse);
+    expect(controller.deleteSale('UNKNOWN'), isFalse);
+    expect(controller.deleteSale(pending.id), isTrue);
+    expect(controller.sales.map((sale) => sale.id), [done.id]);
+    expect(controller.iposConfirmedBy(done.id), IposEmployee.ramadhan);
+    expect(controller.deleteSale(pending.id), isFalse);
+  });
+
+  testWidgets('history confirms deletion and updates immediately', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final controller = TransactionController();
+    addTearDown(controller.dispose);
+    controller.addProduct(name: 'Voucher', quantity: 1, unitPrice: 10000);
+    final sale = controller.saveSale()!;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: AnimatedBuilder(
+            animation: controller,
+            builder: (context, _) => HistoryPage(controller: controller),
+          ),
+        ),
+      ),
+    );
+
+    final deleteButton = find.byTooltip('Hapus nota');
+    expect(deleteButton, findsOneWidget);
+    await tester.ensureVisible(deleteButton);
+    await tester.pumpAndSettle();
+    await tester.tap(deleteButton);
+    await tester.pumpAndSettle();
+    expect(find.text('Hapus nota?'), findsOneWidget);
+    expect(controller.sales.single.id, sale.id);
+
+    await tester.tap(find.text('Batal'));
+    await tester.pumpAndSettle();
+    expect(controller.sales.single.id, sale.id);
+
+    await tester.tap(deleteButton);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hapus'));
+    await tester.pumpAndSettle();
+    expect(controller.sales, isEmpty);
+    expect(find.text('Belum ada transaksi.'), findsOneWidget);
+  });
+
   testWidgets(
     'history requires an employee and keeps DONE visible when zoomed',
     (tester) async {
@@ -84,6 +146,7 @@ void main() {
       expect(find.text('DONE · Ramadhan'), findsOneWidget);
       expect(find.text('DONE!'), findsOneWidget);
       expect(find.text('Konfirmasi'), findsNothing);
+      expect(find.byTooltip('Hapus nota'), findsNothing);
 
       await tester.ensureVisible(find.byType(ReceiptPaper).first);
       await tester.pumpAndSettle();

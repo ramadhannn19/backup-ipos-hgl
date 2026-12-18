@@ -26,6 +26,29 @@ class HistoryPage extends StatelessWidget {
     controller.confirmIpos5(sale.id, employee);
   }
 
+  Future<void> _deleteSale(BuildContext context, Sale sale) async {
+    if (controller.iposStatusFor(sale.id) == Ipos5Status.done) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Hapus nota?'),
+        content: Text('Transaksi ${sale.id} akan dihapus dari History.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (!context.mounted || confirmed != true) return;
+    controller.deleteSale(sale.id);
+  }
+
   @override
   Widget build(BuildContext context) {
     // Ambil transaksi
@@ -76,6 +99,9 @@ class HistoryPage extends StatelessWidget {
                       confirmedBy: confirmedBy,
                       onConfirm: confirmedBy == null
                           ? () => _confirmIpos5(context, sale)
+                          : null,
+                      onDelete: confirmedBy == null
+                          ? () => _deleteSale(context, sale)
                           : null,
                       // Buka detail struk
                       onTap: () => Navigator.of(context).push(
