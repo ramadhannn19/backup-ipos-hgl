@@ -15,7 +15,9 @@ class CustomerSection extends StatefulWidget {
 }
 
 class _CustomerSectionState extends State<CustomerSection> {
-  final _name = TextEditingController();
+  late final _name = TextEditingController(
+    text: widget.controller.customerName,
+  );
 
   @override
   void dispose() {

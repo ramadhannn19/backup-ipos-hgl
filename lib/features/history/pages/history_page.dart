@@ -72,7 +72,7 @@ class HistoryPage extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.fromLTRB(20, 8, 20, 10),
             child: Text(
-              'Ketuk nota untuk memperbesar. Data tersimpan selama aplikasi terbuka.',
+              'Ketuk nota untuk memperbesar. Data tersimpan di perangkat ini.',
               style: TextStyle(color: appMuted, fontSize: 13),
             ),
           ),

@@ -88,7 +88,7 @@ class ProductTemplateManager extends StatelessWidget {
               ],
             ),
             const Text(
-              'Template tersimpan sementara selama aplikasi terbuka.',
+              'Template tersimpan di perangkat ini.',
               style: TextStyle(color: appMuted, fontSize: 12),
             ),
             const SizedBox(height: 16),

@@ -1,15 +1,37 @@
 import 'package:flutter/foundation.dart';
 
+import '../data/transaction_repository.dart';
 import '../models/cart_item.dart';
 import '../models/sale.dart';
 
 class TransactionController extends ChangeNotifier {
+  TransactionRepository? _repository;
   final List<CartItem> _cart = [];
   final List<Sale> _sales = [];
   final Map<String, IposEmployee> _confirmedByTransactionId = {};
   int _lastSaleId = 0;
   CustomerType _customerType = CustomerType.grosir;
   String _customerName = '';
+
+  TransactionRepository? get repository => _repository;
+
+  void loadFrom(TransactionRepository repository) {
+    _repository = repository;
+    _sales.addAll(repository.loadSales());
+    _confirmedByTransactionId.addAll(repository.loadConfirmations());
+    _cart.addAll(repository.loadDraftItems());
+    final (type, name) = repository.loadDraftCustomer();
+    _customerType = type;
+    _customerName = name;
+    for (final sale in _sales) {
+      final value = int.tryParse(sale.id.replaceFirst('TRX-', '')) ?? 0;
+      if (value > _lastSaleId) _lastSaleId = value;
+    }
+    notifyListeners();
+  }
+
+  void _saveDraft() =>
+      _repository?.saveDraft(_cart, _customerType, _customerName);
 
   List<CartItem> get cart => List.unmodifiable(_cart);
   List<Sale> get sales => List.unmodifiable(_sales);
@@ -32,6 +54,9 @@ class TransactionController extends ChangeNotifier {
         !_sales.any((sale) => sale.id == saleId)) {
       return false;
     }
+    if (_repository != null && !_repository!.confirmIpos5(saleId, employee)) {
+      return false;
+    }
     _confirmedByTransactionId[saleId] = employee;
     notifyListeners();
     return true;
@@ -41,6 +66,7 @@ class TransactionController extends ChangeNotifier {
     if (_confirmedByTransactionId.containsKey(saleId)) return false;
     final index = _sales.indexWhere((sale) => sale.id == saleId);
     if (index == -1) return false;
+    if (_repository != null && !_repository!.deleteSale(saleId)) return false;
     _sales.removeAt(index);
     notifyListeners();
     return true;
@@ -60,11 +86,13 @@ class TransactionController extends ChangeNotifier {
 
   void setCustomerType(CustomerType value) {
     _customerType = value;
+    _repository?.saveDraftCustomer(_customerType, _customerName);
     notifyListeners();
   }
 
   void setCustomerName(String value) {
     _customerName = value;
+    _repository?.saveDraftCustomer(_customerType, _customerName);
     notifyListeners();
   }
 
@@ -92,6 +120,7 @@ class TransactionController extends ChangeNotifier {
     } else {
       _cart.add(item);
     }
+    _saveDraft();
     notifyListeners();
   }
 
@@ -102,12 +131,14 @@ class TransactionController extends ChangeNotifier {
     } else {
       _cart[index] = _cart[index].withQuantity(quantity);
     }
+    _saveDraft();
     notifyListeners();
   }
 
   void removeProduct(int index) {
     if (index < 0 || index >= _cart.length) return;
     _cart.removeAt(index);
+    _saveDraft();
     notifyListeners();
   }
 
@@ -132,6 +163,7 @@ class TransactionController extends ChangeNotifier {
     } else {
       _cart[index] = edited;
     }
+    _saveDraft();
     notifyListeners();
   }
 
@@ -147,6 +179,7 @@ class TransactionController extends ChangeNotifier {
       customerType: _customerType,
       items: List.unmodifiable(_cart),
     );
+    _repository?.saveSale(sale);
     _sales.insert(0, sale);
     _cart.clear();
     _customerType = CustomerType.grosir;

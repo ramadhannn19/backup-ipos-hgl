@@ -30,7 +30,9 @@ class TransactionPage extends StatefulWidget {
 class _TransactionPageState extends State<TransactionPage> {
   int _formVersion = 0;
   bool _printing = false;
-  final ProductTemplateStore _productTemplates = ProductTemplateStore();
+  late final ProductTemplateStore _productTemplates = ProductTemplateStore(
+    repository: widget.controller.repository,
+  );
 
   @override
   void dispose() {
@@ -40,12 +42,17 @@ class _TransactionPageState extends State<TransactionPage> {
 
   void _save() {
     if (_printing) return;
-    if (widget.controller.saveSale() == null) return;
+    try {
+      if (widget.controller.saveSale() == null) return;
+    } catch (error) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Transaksi gagal disimpan: $error')),
+      );
+      return;
+    }
     setState(() => _formVersion++);
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Transaksi tersimpan sementara dalam sesi ini.'),
-      ),
+      const SnackBar(content: Text('Transaksi tersimpan di perangkat ini.')),
     );
     widget.onSaved();
   }

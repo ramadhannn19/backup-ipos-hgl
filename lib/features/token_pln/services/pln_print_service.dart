@@ -15,7 +15,7 @@ class PlnPrintService {
       ..line('NOMINAL TOKEN')
       ..line(receipt.nominal, bold: true)
       ..line('NO. STROOM')
-      ..line(receipt.formattedStroomNumber, bold: true)
+      ..line(receipt.formattedStroomNumber, bold: true, doubleHeight: true)
       ..rule()
       ..line('Terima kasih', centered: true);
     return printer.finish();

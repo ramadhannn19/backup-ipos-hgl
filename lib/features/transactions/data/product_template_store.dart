@@ -1,9 +1,22 @@
 import 'package:flutter/foundation.dart';
 
 import '../models/product_template.dart';
+import 'transaction_repository.dart';
 
-/// Data template hanya hidup selama aplikasi terbuka.
 class ProductTemplateStore extends ChangeNotifier {
+  ProductTemplateStore({TransactionRepository? repository})
+    : _repository = repository {
+    if (repository != null) {
+      for (final template in repository.loadTemplates()) {
+        (_templates[(template.category, template.provider)] ??= []).add(
+          template,
+        );
+        if (template.id >= _nextId) _nextId = template.id + 1;
+      }
+    }
+  }
+
+  final TransactionRepository? _repository;
   static final _quotaPattern = RegExp(
     r'^\s*(\d+(?:[.,]\d+)?)\s*(KB|MB|GB|TB)\b',
     caseSensitive: false,
@@ -87,15 +100,15 @@ class ProductTemplateStore extends ChangeNotifier {
     required String validity,
   }) {
     _validate(provider, quota, validity);
-    (_templates[(category, provider)] ??= []).add(
-      ProductTemplate(
-        id: _nextId++,
-        category: category,
-        provider: provider,
-        quota: normalizeTemplateText(quota),
-        validity: normalizeTemplateText(validity),
-      ),
+    final template = ProductTemplate(
+      id: _nextId++,
+      category: category,
+      provider: provider,
+      quota: normalizeTemplateText(quota),
+      validity: normalizeTemplateText(validity),
     );
+    _repository?.saveTemplate(template);
+    (_templates[(category, provider)] ??= []).add(template);
     notifyListeners();
   }
 
@@ -109,7 +122,7 @@ class ProductTemplateStore extends ChangeNotifier {
     if (list == null) return;
     final index = list.indexWhere((item) => item.id == template.id);
     if (index < 0) return;
-    list[index] = ProductTemplate(
+    final updated = ProductTemplate(
       id: template.id,
       category: template.category,
       provider: template.provider,
@@ -117,6 +130,8 @@ class ProductTemplateStore extends ChangeNotifier {
       validity: normalizeTemplateText(validity),
       isFavorite: list[index].isFavorite,
     );
+    _repository?.saveTemplate(updated);
+    list[index] = updated;
     notifyListeners();
   }
 
@@ -126,7 +141,7 @@ class ProductTemplateStore extends ChangeNotifier {
     final index = list.indexWhere((item) => item.id == template.id);
     if (index < 0) return;
     final current = list[index];
-    list[index] = ProductTemplate(
+    final updated = ProductTemplate(
       id: current.id,
       category: current.category,
       provider: current.provider,
@@ -134,6 +149,8 @@ class ProductTemplateStore extends ChangeNotifier {
       validity: current.validity,
       isFavorite: !current.isFavorite,
     );
+    _repository?.saveTemplate(updated);
+    list[index] = updated;
     notifyListeners();
   }
 
@@ -141,6 +158,9 @@ class ProductTemplateStore extends ChangeNotifier {
     final list = _templates[(template.category, template.provider)];
     if (list == null) return;
     final before = list.length;
+    if (list.any((item) => item.id == template.id)) {
+      _repository?.deleteTemplate(template.id);
+    }
     list.removeWhere((item) => item.id == template.id);
     if (list.length != before) notifyListeners();
   }

@@ -55,7 +55,7 @@ void main() {
     await tester.tap(find.text('Simpan Transaksi'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Riwayat transaksi'), findsOneWidget);
+    expect(find.text('History transaksi'), findsOneWidget);
     expect(find.text('Toko HGL'), findsOneWidget);
     expect(find.text('Rp20.000'), findsWidgets);
 
@@ -96,7 +96,7 @@ void main() {
     expect(find.byType(NavigationDestination), findsNWidgets(4));
     expect(find.text('Tambah ke Keranjang'), findsOneWidget);
 
-    await tester.tap(find.text('Riwayat'));
+    await tester.tap(find.text('Transaksi'));
     await tester.pumpAndSettle();
     expect(find.text('Belum ada transaksi.'), findsOneWidget);
     expect(find.byType(ReceiptPreview), findsNothing);

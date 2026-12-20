@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/printer/printer_manager.dart';
 import '../features/transactions/controllers/transaction_controller.dart';
+import '../features/transactions/data/transaction_repository.dart';
 import 'app_routes.dart';
 
 class AppShell extends StatefulWidget {
@@ -17,11 +20,38 @@ class _AppShellState extends State<AppShell> {
   final PrinterManager _printerManager = PrinterManager();
   AppTab _selected = AppTab.home;
   bool _exitDialogOpen = false;
+  TransactionRepository? _repository;
+  bool _ready = false;
+  Object? _loadError;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    try {
+      if (Platform.isAndroid) {
+        final repository = await TransactionRepository.open();
+        if (!mounted) {
+          repository.close();
+          return;
+        }
+        _repository = repository;
+        _controller.loadFrom(repository);
+      }
+      if (mounted) setState(() => _ready = true);
+    } catch (error) {
+      if (mounted) setState(() => _loadError = error);
+    }
+  }
 
   @override
   void dispose() {
     _controller.dispose();
     _printerManager.dispose();
+    _repository?.close();
     super.dispose();
   }
 
@@ -58,6 +88,15 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_ready) {
+      return Scaffold(
+        body: Center(
+          child: _loadError == null
+              ? const CircularProgressIndicator()
+              : Text('Gagal membuka data lokal: $_loadError'),
+        ),
+      );
+    }
     final tablet = MediaQuery.sizeOf(context).width >= 800;
     return PopScope<void>(
       canPop: _selected != AppTab.home,

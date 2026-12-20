@@ -10,15 +10,17 @@ class EscPosBuilder {
 
   final BytesBuilder _bytes = BytesBuilder();
 
-  void line(String value, {bool centered = false, bool bold = false}) {
+  void line(String value, {bool centered = false, bool bold = false, bool doubleHeight = false}) {
     _bytes.add([0x1B, 0x61, centered ? 1 : 0]);
     _bytes.add([0x1B, 0x45, bold ? 1 : 0]);
+    if (doubleHeight) _bytes.add([0x1B, 0x21, 0x10]);
     for (final part in value.split('\n')) {
       for (final row in _wrap(_ascii(part))) {
         _bytes.add(ascii.encode(row));
         _bytes.addByte(0x0A);
       }
     }
+    if (doubleHeight) _bytes.add([0x1B, 0x21, 0x00]);
   }
 
   void pair(String left, String right, {bool bold = false}) {

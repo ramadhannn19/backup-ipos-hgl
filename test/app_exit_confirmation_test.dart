@@ -50,7 +50,7 @@ void main() {
     );
     await tester.pumpWidget(const BackupIposHglApp());
 
-    await tester.tap(find.text('Riwayat'));
+    await tester.tap(find.text('Transaksi'));
     await tester.pumpAndSettle();
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
