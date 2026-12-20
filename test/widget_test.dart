@@ -266,7 +266,7 @@ void main() {
     await tester.ensureVisible(find.text('Tambah ke Keranjang'));
     await tester.tap(find.text('Tambah ke Keranjang'));
     await tester.pumpAndSettle();
-    expect(find.text('Voucher Tri 50 GB - 30 H'), findsOneWidget);
+    expect(find.text('VOUCHER TRI 50 GB - 30 H'), findsOneWidget);
     expect(find.text('50 GB'), findsNothing);
   });
 

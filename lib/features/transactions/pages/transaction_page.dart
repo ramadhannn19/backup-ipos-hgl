@@ -108,7 +108,7 @@ class _TransactionPageState extends State<TransactionPage> {
           const SizedBox(height: 10),
           TransactionTotalBar(
             controller: widget.controller,
-            wide: wide,
+            wide: constraints.maxWidth >= 1200,
             onSave: _save,
             printing: _printing,
           ),
