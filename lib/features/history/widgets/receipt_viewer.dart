@@ -3,16 +3,25 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:printing/printing.dart';
 
+import '../../../core/printer/printer_manager.dart';
+import '../../../core/printer/printer_status.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../transactions/models/sale.dart';
+import '../../transactions/services/transaction_print_service.dart';
 import '../services/receipt_pdf_service.dart';
 import 'receipt_paper.dart';
 
 class ReceiptViewer extends StatefulWidget {
-  const ReceiptViewer({super.key, required this.sale, this.confirmedBy});
+  const ReceiptViewer({
+    super.key,
+    required this.sale,
+    this.confirmedBy,
+    this.printerManager,
+  });
 
   final Sale sale;
   final IposEmployee? confirmedBy;
+  final PrinterManager? printerManager;
 
   @override
   State<ReceiptViewer> createState() => _ReceiptViewerState();
@@ -22,9 +31,10 @@ class _ReceiptViewerState extends State<ReceiptViewer> {
   final TransformationController _transform = TransformationController();
   bool _initialized = false;
   bool _sharing = false;
+  bool _printing = false;
 
   Future<void> _sharePdf() async {
-    if (_sharing) return;
+    if (_sharing || _printing) return;
     setState(() => _sharing = true);
     try {
       final bytes = await ReceiptPdfService.generate(
@@ -44,6 +54,33 @@ class _ReceiptViewerState extends State<ReceiptViewer> {
       }
     } finally {
       if (mounted) setState(() => _sharing = false);
+    }
+  }
+
+  Future<void> _printBluetooth() async {
+    final manager = widget.printerManager;
+    if (manager == null || _sharing || _printing) return;
+    setState(() => _printing = true);
+    try {
+      await manager.print(
+        TransactionPrintService.build(
+          widget.sale,
+          confirmedBy: widget.confirmedBy,
+        ),
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Nota dikirim ke printer.')),
+        );
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(error.toString())));
+      }
+    } finally {
+      if (mounted) setState(() => _printing = false);
     }
   }
 
@@ -100,19 +137,77 @@ class _ReceiptViewerState extends State<ReceiptViewer> {
           heightFactor: 1,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 440),
-            child: SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: _sharing ? null : _sharePdf,
-                icon: _sharing
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final manager = widget.printerManager;
+                final pdfButton = OutlinedButton.icon(
+                  onPressed: _sharing || _printing ? null : _sharePdf,
+                  icon: _sharing
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.share_outlined),
+                  label: Text(_sharing ? 'MEMBUAT PDF...' : 'SHARE PDF'),
+                );
+                final printButton = FilledButton.icon(
+                  onPressed: _sharing || _printing ? null : _printBluetooth,
+                  icon: _printing
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.print_outlined),
+                  label: const Text('Cetak Ulang'),
+                );
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (manager != null) ...[
+                      AnimatedBuilder(
+                        animation: manager,
+                        builder: (context, _) => Text(
+                          manager.status == PrinterStatus.connected
+                              ? 'Printer: ${manager.device?.name ?? 'Terhubung'}'
+                              : 'Printer belum terhubung. Hubungkan di Pengaturan.',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: appMuted, fontSize: 12),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                    if (manager == null)
+                      FilledButton.icon(
+                        onPressed: _sharing ? null : _sharePdf,
+                        icon: _sharing
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.share_outlined),
+                        label: Text(_sharing ? 'MEMBUAT PDF...' : 'SHARE PDF'),
                       )
-                    : const Icon(Icons.share_outlined),
-                label: Text(_sharing ? 'MEMBUAT PDF...' : 'SHARE PDF'),
-              ),
+                    else if (constraints.maxWidth < 360) ...[
+                      pdfButton,
+                      const SizedBox(height: 8),
+                      printButton,
+                    ] else
+                      Row(
+                        children: [
+                          Expanded(child: pdfButton),
+                          const SizedBox(width: 12),
+                          Expanded(child: printButton),
+                        ],
+                      ),
+                  ],
+                );
+              },
             ),
           ),
         ),

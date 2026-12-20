@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/printer/printer_manager.dart';
 import '../features/history/history_page.dart';
 import '../features/settings/settings_page.dart';
 import '../features/token_pln/token_pln_page.dart';
@@ -32,14 +33,19 @@ extension AppTabRoute on AppTab {
 
   Widget buildPage(
     TransactionController controller,
+    PrinterManager printerManager,
     void Function(AppTab) navigate,
   ) => switch (this) {
     AppTab.home => TransactionPage(
       controller: controller,
+      printerManager: printerManager,
       onSaved: () => navigate(AppTab.history),
     ),
-    AppTab.history => HistoryPage(controller: controller),
-    AppTab.tokenPln => const TokenPlnPage(),
-    AppTab.settings => const SettingsPage(),
+    AppTab.history => HistoryPage(
+      controller: controller,
+      printerManager: printerManager,
+    ),
+    AppTab.tokenPln => TokenPlnPage(printerManager: printerManager),
+    AppTab.settings => SettingsPage(printerManager: printerManager),
   };
 }

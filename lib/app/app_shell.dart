@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../core/printer/printer_manager.dart';
 import '../features/transactions/transaction_controller.dart';
 import 'app_routes.dart';
 
@@ -13,12 +14,14 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   final TransactionController _controller = TransactionController();
+  final PrinterManager _printerManager = PrinterManager();
   AppTab _selected = AppTab.home;
   bool _exitDialogOpen = false;
 
   @override
   void dispose() {
     _controller.dispose();
+    _printerManager.dispose();
     super.dispose();
   }
 
@@ -86,7 +89,7 @@ class _AppShellState extends State<AppShell> {
                     index: _selected.index,
                     children: [
                       for (final tab in AppTab.values)
-                        tab.buildPage(_controller, _goTo),
+                        tab.buildPage(_controller, _printerManager, _goTo),
                     ],
                   ),
                 ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/printer/printer_manager.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets/page_heading.dart';
 import '../transactions/models/sale.dart';
@@ -10,9 +11,10 @@ import 'widgets/receipt_viewer.dart';
 
 // Tanpa state lokal
 class HistoryPage extends StatelessWidget {
-  const HistoryPage({super.key, required this.controller});
+  const HistoryPage({super.key, required this.controller, this.printerManager});
 
   final TransactionController controller;
+  final PrinterManager? printerManager;
 
   Future<void> _confirmIpos5(BuildContext context, Sale sale) async {
     if (controller.iposStatusFor(sale.id) == Ipos5Status.done) {
@@ -109,6 +111,7 @@ class HistoryPage extends StatelessWidget {
                           builder: (context) => ReceiptViewer(
                             sale: sale,
                             confirmedBy: confirmedBy,
+                            printerManager: printerManager,
                           ),
                         ),
                       ),

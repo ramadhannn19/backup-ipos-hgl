@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/printer/printer_manager.dart';
 import '../../shared/widgets/page_heading.dart';
 import '../../shared/widgets/surface_panel.dart';
 import 'models/token_pln_receipt.dart';
 import 'token_pln_preview_page.dart';
 
 class TokenPlnPage extends StatefulWidget {
-  const TokenPlnPage({super.key});
+  const TokenPlnPage({super.key, required this.printerManager});
+
+  final PrinterManager printerManager;
 
   @override
   State<TokenPlnPage> createState() => _TokenPlnPageState();
@@ -35,7 +38,10 @@ class _TokenPlnPageState extends State<TokenPlnPage> {
     );
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => TokenPlnPreviewPage(receipt: receipt),
+        builder: (_) => TokenPlnPreviewPage(
+          receipt: receipt,
+          printerManager: widget.printerManager,
+        ),
       ),
     );
   }

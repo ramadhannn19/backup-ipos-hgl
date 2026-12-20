@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../core/printer/printer_manager.dart';
 import '../../core/theme/app_colors.dart';
 import 'data/product_template_store.dart';
+import 'models/sale.dart';
+import 'services/transaction_print_service.dart';
 import 'transaction_controller.dart';
 import 'widgets/app_bar/transaction_app_bar.dart';
 import 'widgets/keranjang/cart_panel.dart';
@@ -12,10 +15,12 @@ class TransactionPage extends StatefulWidget {
   const TransactionPage({
     super.key,
     required this.controller,
+    required this.printerManager,
     required this.onSaved,
   });
 
   final TransactionController controller;
+  final PrinterManager printerManager;
   final VoidCallback onSaved;
 
   @override
@@ -24,6 +29,7 @@ class TransactionPage extends StatefulWidget {
 
 class _TransactionPageState extends State<TransactionPage> {
   int _formVersion = 0;
+  bool _printing = false;
   final ProductTemplateStore _productTemplates = ProductTemplateStore();
 
   @override
@@ -33,6 +39,7 @@ class _TransactionPageState extends State<TransactionPage> {
   }
 
   void _save() {
+    if (_printing) return;
     if (widget.controller.saveSale() == null) return;
     setState(() => _formVersion++);
     ScaffoldMessenger.of(context).showSnackBar(
@@ -41,6 +48,41 @@ class _TransactionPageState extends State<TransactionPage> {
       ),
     );
     widget.onSaved();
+  }
+
+  Future<void> _saveAndPrint() async {
+    if (_printing) return;
+    setState(() => _printing = true);
+    Sale? sale;
+    try {
+      await widget.printerManager.ensureConnected();
+      if (!mounted) return;
+      sale = widget.controller.saveSale();
+      if (sale == null) return;
+      setState(() => _formVersion++);
+      await widget.printerManager.print(TransactionPrintService.build(sale));
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Transaksi tersimpan dan dikirim ke printer.'),
+        ),
+      );
+      widget.onSaved();
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            sale == null
+                ? error.toString()
+                : 'Transaksi tersimpan, tetapi cetak gagal: $error',
+          ),
+        ),
+      );
+      if (sale != null) widget.onSaved();
+    } finally {
+      if (mounted) setState(() => _printing = false);
+    }
   }
 
   @override
@@ -61,12 +103,16 @@ class _TransactionPageState extends State<TransactionPage> {
             controller: widget.controller,
             wide: wide,
             onSave: _save,
+            printing: _printing,
           ),
         ],
       );
       return Column(
         children: [
-          const TransactionAppBar(),
+          TransactionAppBar(
+            onPrint: widget.controller.cart.isEmpty ? null : _saveAndPrint,
+            printing: _printing,
+          ),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 20),
             child: Divider(height: 1, color: appBorder),

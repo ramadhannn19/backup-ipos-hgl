@@ -10,11 +10,13 @@ class TransactionTotalBar extends StatelessWidget {
     required this.controller,
     required this.wide,
     required this.onSave,
+    this.printing = false,
   });
 
   final TransactionController controller;
   final bool wide;
   final VoidCallback onSave;
+  final bool printing;
 
   Widget _total() => Text(
     rupiah(controller.grandTotal),
@@ -29,7 +31,7 @@ class TransactionTotalBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final saveButton = FilledButton.icon(
-      onPressed: controller.cart.isEmpty ? null : onSave,
+      onPressed: controller.cart.isEmpty || printing ? null : onSave,
       style: FilledButton.styleFrom(
         backgroundColor: cartGreen,
         foregroundColor: Colors.white,

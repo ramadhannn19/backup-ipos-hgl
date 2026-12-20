@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/printer/printer_manager.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../shared/widgets/page_heading.dart';
 import '../../shared/widgets/surface_panel.dart';
+import 'widgets/printer_settings_panel.dart';
 
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key});
+  const SettingsPage({super.key, required this.printerManager});
+
+  final PrinterManager printerManager;
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -39,15 +43,7 @@ class _SettingsPageState extends State<SettingsPage> {
               subtitle: 'Informasi aplikasi kasir cadangan',
             ),
             const SizedBox(height: 24),
-            const SurfacePanel(
-              padding: EdgeInsets.symmetric(horizontal: 18, vertical: 6),
-              child: ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.print_outlined, color: appPrimary),
-                title: Text('Printer Thermal'),
-                subtitle: Text('Akan tersedia pada tahap berikutnya'),
-              ),
-            ),
+            PrinterSettingsPanel(manager: widget.printerManager),
             const SizedBox(height: 24),
             const Text('Tentang Aplikasi', style: AppTypography.sectionTitle),
             const SizedBox(height: 12),

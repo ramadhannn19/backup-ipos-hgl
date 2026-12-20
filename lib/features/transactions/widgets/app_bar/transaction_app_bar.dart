@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class TransactionAppBar extends StatelessWidget {
-  const TransactionAppBar({super.key});
+  const TransactionAppBar({super.key, this.onPrint, this.printing = false});
+
+  final VoidCallback? onPrint;
+  final bool printing;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -29,6 +32,17 @@ class TransactionAppBar extends StatelessWidget {
               letterSpacing: -0.4,
             ),
           ),
+        ),
+        IconButton(
+          onPressed: printing ? null : onPrint,
+          tooltip: 'Simpan & Cetak Bluetooth',
+          icon: printing
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.print_outlined),
         ),
       ],
     ),
