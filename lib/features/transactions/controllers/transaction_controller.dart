@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
-import 'models/cart_item.dart';
-import 'models/sale.dart';
+import '../models/cart_item.dart';
+import '../models/sale.dart';
 
 class TransactionController extends ChangeNotifier {
   final List<CartItem> _cart = [];

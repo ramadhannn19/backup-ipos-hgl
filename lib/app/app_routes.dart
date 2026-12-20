@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 
 import '../core/printer/printer_manager.dart';
-import '../features/history/history_page.dart';
-import '../features/settings/settings_page.dart';
-import '../features/token_pln/token_pln_page.dart';
-import '../features/transactions/transaction_controller.dart';
-import '../features/transactions/transaction_page.dart';
+import '../features/history/pages/history_page.dart';
+import '../features/settings/pages/settings_page.dart';
+import '../features/token_pln/pages/token_pln_page.dart';
+import '../features/transactions/controllers/transaction_controller.dart';
+import '../features/transactions/pages/transaction_page.dart';
 
 enum AppTab { home, history, tokenPln, settings }
 
 extension AppTabRoute on AppTab {
   String get label => switch (this) {
     AppTab.home => 'Beranda',
-    AppTab.history => 'Riwayat',
-    AppTab.tokenPln => 'Cetak Token PLN',
+    AppTab.history => 'Transaksi',
+    AppTab.tokenPln => 'Cetak PLN',
     AppTab.settings => 'Pengaturan',
   };
 

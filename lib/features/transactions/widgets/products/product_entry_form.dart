@@ -3,7 +3,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../data/product_template_store.dart';
 import '../../models/product_template.dart';
-import '../../transaction_controller.dart';
+import '../../controllers/transaction_controller.dart';
 import '../field_label.dart';
 import 'manual_product_fields.dart';
 import 'product_amount_fields.dart';

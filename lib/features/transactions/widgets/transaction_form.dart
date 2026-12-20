@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../data/product_template_store.dart';
-import '../transaction_controller.dart';
-import 'pelanggan/customer_section.dart';
-import 'tambah_produk/product_entry_form.dart';
+import '../controllers/transaction_controller.dart';
+import 'customer/customer_section.dart';
+import 'products/product_entry_form.dart';
 
 class TransactionForm extends StatelessWidget {
   const TransactionForm({

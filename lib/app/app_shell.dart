@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/printer/printer_manager.dart';
-import '../features/transactions/transaction_controller.dart';
+import '../features/transactions/controllers/transaction_controller.dart';
 import 'app_routes.dart';
 
 class AppShell extends StatefulWidget {

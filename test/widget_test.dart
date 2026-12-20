@@ -3,9 +3,9 @@ import 'package:backup_ipos_hgl/features/history/widgets/receipt_preview.dart';
 import 'package:backup_ipos_hgl/features/transactions/data/product_template_store.dart';
 import 'package:backup_ipos_hgl/features/transactions/models/product_template.dart';
 import 'package:backup_ipos_hgl/features/transactions/models/sale.dart';
-import 'package:backup_ipos_hgl/features/transactions/widgets/tambah_produk/product_template_manager.dart';
-import 'package:backup_ipos_hgl/features/transactions/widgets/tambah_produk/product_template_selector.dart';
-import 'package:backup_ipos_hgl/features/transactions/widgets/tambah_produk/product_template_tile.dart';
+import 'package:backup_ipos_hgl/features/transactions/widgets/products/product_template_manager.dart';
+import 'package:backup_ipos_hgl/features/transactions/widgets/products/product_template_selector.dart';
+import 'package:backup_ipos_hgl/features/transactions/widgets/products/product_template_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

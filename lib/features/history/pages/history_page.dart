@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../core/printer/printer_manager.dart';
-import '../../core/theme/app_colors.dart';
-import '../../shared/widgets/page_heading.dart';
-import '../transactions/models/sale.dart';
-import '../transactions/transaction_controller.dart';
-import 'widgets/ipos_confirmation_dialog.dart';
-import 'widgets/receipt_preview.dart';
-import 'widgets/receipt_viewer.dart';
+import '../../../core/printer/printer_manager.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../shared/widgets/page_heading.dart';
+import '../../transactions/models/sale.dart';
+import '../../transactions/controllers/transaction_controller.dart';
+import '../widgets/ipos_confirmation_dialog.dart';
+import '../widgets/receipt_preview.dart';
+import '../widgets/receipt_viewer.dart';
 
 // Tanpa state lokal
 class HistoryPage extends StatelessWidget {

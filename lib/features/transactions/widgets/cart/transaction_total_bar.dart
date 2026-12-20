@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/formatters.dart';
-import '../../transaction_controller.dart';
+import '../../controllers/transaction_controller.dart';
 import 'cart_colors.dart';
 
 class TransactionTotalBar extends StatelessWidget {

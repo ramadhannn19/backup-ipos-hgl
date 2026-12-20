@@ -1,7 +1,7 @@
 import 'package:backup_ipos_hgl/app/backup_app.dart';
 import 'package:backup_ipos_hgl/features/token_pln/models/token_pln_receipt.dart';
 import 'package:backup_ipos_hgl/features/token_pln/services/token_pln_pdf_service.dart';
-import 'package:backup_ipos_hgl/features/token_pln/token_pln_preview_page.dart';
+import 'package:backup_ipos_hgl/features/token_pln/pages/token_pln_preview_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -15,7 +15,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(const BackupIposHglApp());
 
-    await tester.tap(find.text('Cetak Token PLN'));
+    await tester.tap(find.text('Cetak PLN'));
     await tester.pumpAndSettle();
     expect(find.byType(TextFormField), findsNWidgets(2));
     await tester.enterText(find.byType(TextFormField).first, '20rb');
@@ -44,7 +44,7 @@ void main() {
 
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Riwayat'));
+    await tester.tap(find.text('Transaksi'));
     await tester.pumpAndSettle();
     expect(find.text('Belum ada transaksi.'), findsOneWidget);
   });

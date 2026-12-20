@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../models/cart_item.dart';
-import '../../transaction_controller.dart';
+import '../../controllers/transaction_controller.dart';
 import 'cart_colors.dart';
 import 'cart_item_edit_dialog.dart';
 import 'cart_item_row.dart';

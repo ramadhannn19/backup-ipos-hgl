@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/printer/printer_manager.dart';
-import '../../shared/widgets/page_heading.dart';
-import '../../shared/widgets/surface_panel.dart';
-import 'models/token_pln_receipt.dart';
+import '../../../core/printer/printer_manager.dart';
+import '../../../shared/widgets/page_heading.dart';
+import '../../../shared/widgets/surface_panel.dart';
+import '../models/token_pln_receipt.dart';
 import 'token_pln_preview_page.dart';
 
 class TokenPlnPage extends StatefulWidget {

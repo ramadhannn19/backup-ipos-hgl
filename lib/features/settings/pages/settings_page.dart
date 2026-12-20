@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/printer/printer_manager.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_typography.dart';
-import '../../shared/widgets/page_heading.dart';
-import '../../shared/widgets/surface_panel.dart';
-import 'widgets/printer_settings_panel.dart';
+import '../../../core/printer/printer_manager.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_typography.dart';
+import '../../../shared/widgets/page_heading.dart';
+import '../../../shared/widgets/surface_panel.dart';
+import '../widgets/printer_settings_panel.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key, required this.printerManager});

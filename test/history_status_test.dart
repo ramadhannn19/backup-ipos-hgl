@@ -1,7 +1,7 @@
-import 'package:backup_ipos_hgl/features/history/history_page.dart';
+import 'package:backup_ipos_hgl/features/history/pages/history_page.dart';
 import 'package:backup_ipos_hgl/features/history/widgets/receipt_paper.dart';
 import 'package:backup_ipos_hgl/features/transactions/models/sale.dart';
-import 'package:backup_ipos_hgl/features/transactions/transaction_controller.dart';
+import 'package:backup_ipos_hgl/features/transactions/controllers/transaction_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

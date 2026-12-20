@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_typography.dart';
 import '../../models/sale.dart';
-import '../../transaction_controller.dart';
+import '../../controllers/transaction_controller.dart';
 import '../field_label.dart';
 
 class CustomerSection extends StatefulWidget {

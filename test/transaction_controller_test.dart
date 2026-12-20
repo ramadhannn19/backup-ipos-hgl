@@ -1,5 +1,5 @@
 import 'package:backup_ipos_hgl/features/transactions/models/sale.dart';
-import 'package:backup_ipos_hgl/features/transactions/transaction_controller.dart';
+import 'package:backup_ipos_hgl/features/transactions/controllers/transaction_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
